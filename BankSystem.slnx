@@ -17,4 +17,7 @@
     <File Path="docker-compose.yml" />
   </Folder>
   <Folder Name="/Tests/" />
+  <Folder Name="/Tests/Presentation/">
+    <Project Path="Api.IntegrationTests/Api.IntegrationTests.csproj" Id="3ef69e10-42cb-4dad-ac18-950deec34ba6" />
+  </Folder>
 </Solution>
