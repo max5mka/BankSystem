@@ -1,0 +1,51 @@
+﻿using Api.IntegrationTests.TestData;
+using Application.UseCases.Accounts;
+using Domain.Entities.Accounts;
+using Domain.Exceptions.Account;
+using System.Net;
+using System.Net.Http.Json;
+
+namespace Api.IntegrationTests.Endpoints.Accounts
+{
+    public class GetByIdEndpointTests(ApplicationFactory factory) : IntegrationTestBase(factory)
+    {
+        [Theory]
+        [ClassData(typeof(AccountsData))]
+        public async Task GetById_ReturnsOkResultAndResponse(Account account)
+        {
+            // Arrange
+            await Factory.SeedEntity(account);
+
+            // Act
+            var response = await Client.GetAsync($"/api/accounts/{account.Id}");
+
+            // Assert
+            Assert.NotNull(response);
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+
+            var result = await response.Content.ReadFromJsonAsync<AccountResponse>();
+            Assert.NotNull(result);
+
+            Assert.Equal(account.Id, result.AccountId);
+            Assert.Equal(account.Login, result.Login);
+        }
+
+        [Theory]
+        [ClassData(typeof(InvalidIds))]
+        public async Task GetById_ReturnsNotFoundResult_WhenAccountDoesNotExist(Guid invalidAccountId)
+        {
+            // Arrange
+            var expectedMessage = new AccountNotFoundException(invalidAccountId).Message;
+
+            // Act
+            var response = await Client.GetAsync($"/api/accounts/{invalidAccountId}");
+
+            // Assert
+            Assert.NotNull(response);
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+
+            var result = await response.Content.ReadAsStringAsync();
+            Assert.Contains(expectedMessage, result);
+        }
+    }
+}
