@@ -14,7 +14,7 @@ namespace Persistence.Configuration
 
             builder.Property(a => a.Login)
                 .IsRequired()
-                .HasMaxLength(30);
+                .HasMaxLength(20);
 
             /*** Relations ***/
             builder.HasMany(a => a.Cards)

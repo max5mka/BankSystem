@@ -10,7 +10,7 @@ namespace Persistence.Configuration
             using var scope = serviceProvider.CreateScope();
             var dataContext = scope.ServiceProvider.GetRequiredService<DataContext>();
             dataContext.Database.Migrate();
-            DataGenerator.Seed(dataContext);
+            //DataGenerator.Seed(dataContext);
         }
     }
 }

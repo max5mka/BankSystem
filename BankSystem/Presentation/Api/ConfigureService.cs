@@ -1,17 +1,52 @@
 ﻿using Api.Utils;
+using Contracts.Auth;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using Security;
+using System.Text;
 
 namespace Api
 {
     public static class ConfigureService
     {
-        public static IServiceCollection AddApiServices(this IServiceCollection services)
+        public static IServiceCollection AddApiServices(this IServiceCollection services, IConfiguration config)
         {
             services.AddOpenApi();
-
             services.AddExceptionHandler<GlobalExceptionHandler>();
             services.AddProblemDetails();
 
+            AddApiAuthentication(services, config);
+
             return services;
+        }
+
+        private static void AddApiAuthentication(IServiceCollection services, IConfiguration config)
+        {
+            var configSection = config.GetSection(JwtSettings.SectionName).Get<JwtSettings>();
+
+            services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, options =>
+            {
+                options.TokenValidationParameters = new()
+                {
+                    ValidateIssuer = false,
+                    ValidateAudience = false,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configSection!.SecretKey)),
+                };
+
+                options.Events = new JwtBearerEvents
+                {
+                    OnMessageReceived = context =>
+                    {
+                        context.Token = context.Request.Cookies[AuthConstants.AccessTokenCookieName];
+                        return Task.CompletedTask;
+                    }
+                };
+            });
+
+            services.AddAuthorization();
         }
     }
 }

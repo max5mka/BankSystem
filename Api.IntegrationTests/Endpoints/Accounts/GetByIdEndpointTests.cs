@@ -15,9 +15,10 @@ namespace Api.IntegrationTests.Endpoints.Accounts
         {
             // Arrange
             await Factory.SeedEntity(account);
+            var authClient = await GetAuthorizedClientAsync(account);
 
             // Act
-            var response = await Client.GetAsync($"/api/accounts/{account.Id}");
+            var response = await authClient.GetAsync($"/api/accounts/{account.Id}");
 
             // Assert
             Assert.NotNull(response);
@@ -35,10 +36,14 @@ namespace Api.IntegrationTests.Endpoints.Accounts
         public async Task GetById_ReturnsNotFoundResult_WhenAccountDoesNotExist(Guid invalidAccountId)
         {
             // Arrange
+            var account = AccountsData.GetRandomAccount();
+            await Factory.SeedEntity(account);
+            var authClient = await GetAuthorizedClientAsync(account);
+
             var expectedMessage = new AccountNotFoundException(invalidAccountId).Message;
 
             // Act
-            var response = await Client.GetAsync($"/api/accounts/{invalidAccountId}");
+            var response = await authClient.GetAsync($"/api/accounts/{invalidAccountId}");
 
             // Assert
             Assert.NotNull(response);

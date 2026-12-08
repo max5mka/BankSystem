@@ -21,5 +21,10 @@ namespace Api.IntegrationTests.TestData
         {
             return GetEnumerator();
         }
+
+        public static Account GetRandomAccount()
+        {
+            return Accounts[Random.Shared.Next(Accounts.Count)];
+        }
     }
 }

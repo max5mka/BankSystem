@@ -22,7 +22,7 @@ namespace Domain.Entities.Cards
 
         public CardStatus Status { get; private set; } = CardStatus.Active;
 
-        public DateTime? BlockedDateTime { get; private set; }
+        public DateTimeOffset? BlockedAt { get; private set; }
 
         /*** Relations ***/
         public Guid AccountId { get; private set; }
@@ -34,7 +34,7 @@ namespace Domain.Entities.Cards
                 throw new CardAlreadyBlockedException(Id);
 
             Status = CardStatus.Blocked;
-            BlockedDateTime = DateTime.UtcNow;
+            BlockedAt = DateTimeOffset.UtcNow;
         }
     }
 }

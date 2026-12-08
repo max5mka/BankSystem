@@ -4,8 +4,8 @@
     {
         public Guid Id { get; private init; } = Guid.CreateVersion7();
 
-        public DateTime CreatedAt { get; private init; } = DateTime.UtcNow;
+        public DateTimeOffset CreatedAt { get; private init; } = DateTimeOffset.UtcNow;
 
-        public DateTime UpdatedAt { get; set; }
+        public DateTimeOffset UpdatedAt { get; set; }
     }
 }

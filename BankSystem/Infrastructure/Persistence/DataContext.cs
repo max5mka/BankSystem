@@ -1,11 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Domain.Abstractions;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using Domain.Entities.Accounts;
 using Domain.Entities.Cards;
 using Domain.Entities.Common;
+using Domain.Entities.RefreshTokens;
 
 namespace Persistence
 {
@@ -13,13 +11,14 @@ namespace Persistence
     {
         public DbSet<Account> Accounts { get; init; }
         public DbSet<Card> Cards { get; init; }
+        public DbSet<RefreshToken> RefreshTokens { get; init; }
 
         public override Task<int> SaveChangesAsync(CancellationToken ct = default)
         {
             foreach (var entry in ChangeTracker.Entries<BaseEntity>())
             {
                 if (entry.State == EntityState.Modified)
-                    entry.Entity.UpdatedAt = DateTime.UtcNow;
+                    entry.Entity.UpdatedAt = DateTimeOffset.UtcNow;
             }
             return base.SaveChangesAsync(ct);
         }

@@ -20,6 +20,7 @@ namespace Api.Endpoints.Cards
                 return TypedResults.Ok(result);
             })
             .WithTags(nameof(Card))
+            .RequireAuthorization()
             .Produces<IReadOnlyList<CardResponse>>();
         }
     }
