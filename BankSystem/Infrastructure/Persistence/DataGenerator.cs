@@ -1,9 +1,5 @@
 ﻿using Domain.Entities.Accounts;
 using Domain.Entities.Cards;
-using Microsoft.EntityFrameworkCore.Diagnostics;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Persistence
 {

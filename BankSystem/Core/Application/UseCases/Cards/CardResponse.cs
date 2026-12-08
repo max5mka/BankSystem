@@ -4,5 +4,5 @@
         Guid CardId,
         string Last4,
         string Status,
-        DateTime? BlockedDateTime);
+        DateTimeOffset? BlockedDateTimeOffset);
 }

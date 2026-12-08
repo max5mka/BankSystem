@@ -7,6 +7,7 @@
     <Project Path="BankSystem/Infrastructure/CacheService/CacheService.csproj" Id="bb0dcd5e-6df7-4f3c-a70a-eebc8292cfa1" />
     <Project Path="BankSystem/Infrastructure/JobService/JobService.csproj" Id="cf6dd999-0695-41bd-ae48-220d137be627" />
     <Project Path="BankSystem/Infrastructure/Persistence/Persistence.csproj" Id="893847ab-19eb-477c-91ab-07f089ebd6ca" />
+    <Project Path="BankSystem/Infrastructure/Security/Security/Security.csproj" Id="90bd1234-3d7a-4791-91f0-4456f5ff776c" />
   </Folder>
   <Folder Name="/Infrastructure/Clients/" />
   <Folder Name="/Presentation/">

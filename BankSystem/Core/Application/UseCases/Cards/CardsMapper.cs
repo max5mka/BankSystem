@@ -10,7 +10,7 @@ namespace Application.UseCases.Cards
                 card.Id,
                 card.Last4,
                 card.Status.ToString(),
-                card.BlockedDateTime
+                card.BlockedAt
             );
         }
     }

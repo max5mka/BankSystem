@@ -17,9 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Abstractions\" />
     <Folder Include="UseCases\Accounts\Commands\" />
-    <Folder Include="UseCases\Cards\Commands\" />
     <Folder Include="UseCases\Common\" />
   </ItemGroup>
 

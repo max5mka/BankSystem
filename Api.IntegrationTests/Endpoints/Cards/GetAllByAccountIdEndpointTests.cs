@@ -12,11 +12,9 @@ namespace Api.IntegrationTests.Endpoints.Cards
         public async Task GetAllByAccountId_ReturnsOkResultAndListOfAccountCards()
         {
             // Arrange
-            var account = AccountsData
-                .Accounts
-                .OrderBy(_ => Random.Shared.Next())
-                .First();
+            var account = AccountsData.GetRandomAccount();
             await Factory.SeedEntity(account);
+            var authClient = await GetAuthorizedClientAsync(account);
 
             var testCard1 = CardsData.TestCards[0];
             var testCard2 = CardsData.TestCards[1];
@@ -30,7 +28,7 @@ namespace Api.IntegrationTests.Endpoints.Cards
             await Factory.SeedEntity([.. cards]);
 
             // Act
-            var response = await Client.GetAsync($"/api/accounts/{account.Id}/cards");
+            var response = await authClient.GetAsync($"/api/accounts/{account.Id}/cards");
 
             // Assert
             Assert.NotNull(response);

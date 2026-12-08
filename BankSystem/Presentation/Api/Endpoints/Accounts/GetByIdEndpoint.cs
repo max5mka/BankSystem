@@ -20,6 +20,7 @@ namespace Api.Endpoints.Accounts
                 return TypedResults.Ok(result);
             })
             .WithTags(nameof(Account))
+            .RequireAuthorization()
             .Produces<AccountResponse>()
             .Produces(StatusCodes.Status404NotFound);
         }
