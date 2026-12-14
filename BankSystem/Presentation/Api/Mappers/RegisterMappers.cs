@@ -7,7 +7,7 @@ namespace Api.Mappers
     {
         public static RegisterCommand ToCommand(this RegisterRequest request)
         {
-            return new RegisterCommand(request.Login, request.Password);
+            return new RegisterCommand(request.PhoneNumber, request.Password);
         }
     }
 }

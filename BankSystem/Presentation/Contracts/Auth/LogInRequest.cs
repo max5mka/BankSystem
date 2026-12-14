@@ -1,4 +1,4 @@
 ﻿namespace Contracts.Auth
 {
-    public sealed record LogInRequest(string Login, string Password);
+    public sealed record LogInRequest(string PhoneNumber, string Password);
 }

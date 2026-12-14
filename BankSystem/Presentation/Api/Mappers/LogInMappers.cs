@@ -7,7 +7,7 @@ namespace Api.Mappers
     {
         public static LogInCommand ToCommand(this LogInRequest request)
         {
-            return new LogInCommand(request.Login, request.Password);
+            return new LogInCommand(request.PhoneNumber, request.Password);
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using FluentValidation;
+﻿using Domain.ValueObjects;
+using FluentValidation;
 
 namespace Application.UseCases.Auth.Commands.LogIn
 {
@@ -6,10 +7,12 @@ namespace Application.UseCases.Auth.Commands.LogIn
     {
         public LogInValidator()
         {
-            RuleFor(x => x.Login)
-                .NotEmpty().WithMessage("Login is required.")
-                .MinimumLength(3).WithMessage("Login must be at least 3 characters long.")
-                .MaximumLength(20).WithMessage("Login must not exceed 20 characters.");
+            RuleFor(x => x.PhoneNumber)
+                .Cascade(CascadeMode.Stop)
+                .NotEmpty()
+                .WithMessage("Phone number is required.")
+                .Must(PhoneNumber.IsValid)
+                .WithMessage("Invalid phone number format.");
 
             RuleFor(x => x.Password)
                 .NotEmpty().WithMessage("Password is required.")

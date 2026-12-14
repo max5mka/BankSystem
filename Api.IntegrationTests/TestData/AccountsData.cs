@@ -1,4 +1,5 @@
 ﻿using Domain.Entities.Accounts;
+using Domain.ValueObjects;
 using System.Collections;
 
 namespace Api.IntegrationTests.TestData
@@ -7,9 +8,9 @@ namespace Api.IntegrationTests.TestData
     {
         public static readonly List<Account> Accounts = new List<Account>
         {
-            new Account("test1", "hashedPassword1"),
-            new Account("test2", "hashedPassword2"),
-            new Account("test3", "hashedPassword3")
+            new Account(new PhoneNumber("+11111111111"), "hashedPassword1"),
+            new Account(new PhoneNumber("+22222222222"), "hashedPassword2"),
+            new Account(new PhoneNumber("+33333333333"), "hashedPassword3")
         };
 
         public IEnumerator<object[]> GetEnumerator()

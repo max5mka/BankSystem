@@ -28,7 +28,7 @@ namespace Api.IntegrationTests.Endpoints.Accounts
             Assert.NotNull(result);
 
             Assert.Equal(account.Id, result.AccountId);
-            Assert.Equal(account.Login, result.Login);
+            Assert.Equal(account.PhoneNumber.Value, result.PhoneNumber);
         }
 
         [Theory]

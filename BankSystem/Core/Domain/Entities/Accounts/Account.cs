@@ -1,5 +1,6 @@
 ﻿using Domain.Entities.Common;
 using Domain.Entities.Cards;
+using Domain.ValueObjects;
 
 namespace Domain.Entities.Accounts
 {
@@ -7,13 +8,15 @@ namespace Domain.Entities.Accounts
     {
         public Account() { }
 
-        public Account(string login, string hashedpassword)
+        public Account(PhoneNumber phoneNumber, string hashedPassword)
         {
-            Login = login;
-            HashedPassword = hashedpassword;
+            PhoneNumber = phoneNumber
+                ?? throw new ArgumentNullException(nameof(phoneNumber));
+
+            HashedPassword = hashedPassword;
         }
 
-        public string Login { get; private set; } = null!;
+        public PhoneNumber PhoneNumber { get; private set; } = null!;
 
         public string HashedPassword { get; private set; } = null!;
 

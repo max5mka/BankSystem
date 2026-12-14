@@ -2,6 +2,6 @@
 
 namespace Domain.Exceptions.Account
 {
-    public sealed class AccountAlreadyExistsException(string login)
-        : ConflictException($"Account with login: {login} already exists.");
+    public sealed class AccountAlreadyExistsException()
+        : ConflictException("Account with the phone number already exists.");
 }

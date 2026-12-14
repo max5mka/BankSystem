@@ -1,5 +1,6 @@
 ﻿using Domain.Abstractions.Repositories;
 using Domain.Entities.Accounts;
+using Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 
 namespace Persistence.Repositories
@@ -14,11 +15,11 @@ namespace Persistence.Repositories
             return account;
         }
 
-        public async Task<bool> ExistsAsync(string login, CancellationToken ct)
+        public async Task<bool> ExistsAsync(PhoneNumber phoneNumber, CancellationToken ct)
         {
             return await dataContext
                 .Accounts
-                .AnyAsync(a => a.Login == login, ct);
+                .AnyAsync(a => a.PhoneNumber == phoneNumber, ct);
         }
 
         public Task<IReadOnlyList<Account>> GetAllAsync(int pageSize, int pageNumber, CancellationToken ct)
@@ -34,12 +35,12 @@ namespace Persistence.Repositories
                 .FirstOrDefaultAsync(a => a.Id == accountId, ct);
         }
 
-        public async Task<Account?> GetByLoginAsync(string login, CancellationToken ct)
+        public async Task<Account?> GetByPhoneNumberAsync(PhoneNumber phoneNumber, CancellationToken ct)
         {
             return await dataContext
                 .Accounts
                 .AsNoTracking()
-                .FirstOrDefaultAsync(a => a.Login == login, ct);
+                .FirstOrDefaultAsync(a => a.PhoneNumber == phoneNumber, ct);
         }
     }
 }

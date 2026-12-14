@@ -1,5 +1,4 @@
-﻿using Application.UseCases.Auth.Commands.Register;
-using Domain.Entities.Accounts;
+﻿using Domain.Entities.Accounts;
 
 namespace Application.UseCases.Accounts
 {
@@ -9,15 +8,7 @@ namespace Application.UseCases.Accounts
         {
             return new AccountResponse(
                 account.Id,
-                account.Login
-            );
-        }
-
-        public static Account ToAccount(this RegisterCommand command, string hashedPassword)
-        {
-            return new Account(
-                command.Login,
-                hashedPassword
+                account.PhoneNumber.Value
             );
         }
     }

@@ -3,6 +3,7 @@ using Domain.Abstractions;
 using Domain.Abstractions.Repositories;
 using Domain.Entities.RefreshTokens;
 using Domain.Exceptions.Auth;
+using Domain.ValueObjects;
 using FluentValidation;
 using MediatR;
 
@@ -22,7 +23,8 @@ namespace Application.UseCases.Auth.Commands.LogIn
         {
             await validator.ValidateAndThrowAsync(command, ct);
 
-            var account = await accountRepository.GetByLoginAsync(command.Login, ct);
+            var phoneNumber = new PhoneNumber(command.PhoneNumber);
+            var account = await accountRepository.GetByPhoneNumberAsync(phoneNumber, ct);
             var result = passwordHasher.Verify(command.Password, account?.HashedPassword ?? string.Empty);
             if (account is null || !result)
                 throw new InvalidCredentialsException();
