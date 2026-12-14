@@ -1,4 +1,5 @@
 ﻿using Domain.Entities.Accounts;
+using Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -10,11 +11,14 @@ namespace Persistence.Configuration
         {
             builder.HasKey(a => a.Id);
 
-            builder.HasIndex(a => a.Login).IsUnique();
+            builder.HasIndex(a => a.PhoneNumber).IsUnique();
 
-            builder.Property(a => a.Login)
+            builder.Property(a => a.PhoneNumber)
+                .HasConversion(
+                    phone => phone.Value,
+                    value => new PhoneNumber(value))
                 .IsRequired()
-                .HasMaxLength(20);
+                .HasMaxLength(12);
 
             /*** Relations ***/
             builder.HasMany(a => a.Cards)

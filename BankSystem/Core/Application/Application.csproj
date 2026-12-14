@@ -16,9 +16,4 @@
     <ProjectReference Include="..\Domain\Domain.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="UseCases\Accounts\Commands\" />
-    <Folder Include="UseCases\Common\" />
-  </ItemGroup>
-
 </Project>

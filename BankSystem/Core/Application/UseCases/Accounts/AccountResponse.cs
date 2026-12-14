@@ -2,6 +2,6 @@
 {
     public sealed record AccountResponse(
         Guid AccountId,
-        string Login
+        string PhoneNumber
     );
 }

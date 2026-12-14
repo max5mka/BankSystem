@@ -1,8 +1,9 @@
 ﻿using Application.Abstractions;
-using Application.UseCases.Accounts;
 using Domain.Abstractions;
 using Domain.Abstractions.Repositories;
+using Domain.Entities.Accounts;
 using Domain.Exceptions.Account;
+using Domain.ValueObjects;
 using FluentValidation;
 using MediatR;
 
@@ -19,12 +20,18 @@ namespace Application.UseCases.Auth.Commands.Register
         {
             await validator.ValidateAndThrowAsync(command, ct);
 
-            var accountExists = await accountRepository.ExistsAsync(command.Login, ct);
+            var phoneNumber = new PhoneNumber(command.PhoneNumber);
+
+            var accountExists = await accountRepository.ExistsAsync(phoneNumber, ct);
+
             if (accountExists)
-                throw new AccountAlreadyExistsException(command.Login);
+                throw new AccountAlreadyExistsException();
 
             var hashedPassword = passwordHasher.Generate(command.Password);
-            var account = await accountRepository.AddAsync(command.ToAccount(hashedPassword), ct);
+
+            var account = new Account(phoneNumber, hashedPassword);
+
+            await accountRepository.AddAsync(account, ct);
             await unitOfWork.SaveChangesAsync(ct);
         }
     }
