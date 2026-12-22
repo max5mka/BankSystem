@@ -1,5 +1,4 @@
-﻿using Domain.Entities.Accounts;
-using Domain.Entities.Common;
+﻿using Domain.Entities.Common;
 using Domain.Enums;
 using Domain.Exceptions.Card;
 
@@ -26,7 +25,6 @@ namespace Domain.Entities.Cards
 
         /*** Relations ***/
         public Guid AccountId { get; private set; }
-        public Account Account { get; private set; } = null!;
 
         public void Block()
         {

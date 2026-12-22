@@ -1,30 +1,35 @@
-﻿using Domain.Entities.Accounts;
-using Domain.ValueObjects;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Persistence.Entities.Accounts;
 
 namespace Persistence.Configuration
 {
-    public class AccountConfiguration : IEntityTypeConfiguration<Account>
+    internal class AccountConfiguration : IEntityTypeConfiguration<AccountEntity>
     {
-        public void Configure(EntityTypeBuilder<Account> builder)
+        public void Configure(EntityTypeBuilder<AccountEntity> builder)
         {
+            builder.ToTable("Accounts");
+
             builder.HasKey(a => a.Id);
 
-            builder.HasIndex(a => a.PhoneNumber).IsUnique();
-
-            builder.Property(a => a.PhoneNumber)
-                .HasConversion(
-                    phone => phone.Value,
-                    value => new PhoneNumber(value))
+            builder.Property(a => a.PhoneNumberCiphertext)
                 .IsRequired()
-                .HasMaxLength(12);
+                .HasColumnType("varbinary(12)");
 
-            /*** Relations ***/
-            builder.HasMany(a => a.Cards)
-                .WithOne(c => c.Account)
-                .HasForeignKey(c => c.AccountId)
-                .OnDelete(DeleteBehavior.Cascade);
+            builder.Property(a => a.PhoneNumberNonce)
+                .IsRequired()
+                .HasColumnType("binary(12)");
+
+            builder.Property(a => a.PhoneNumberTag)
+                .IsRequired()
+                .HasColumnType("binary(16)");
+
+            builder.Property(a => a.PhoneNumberHash)
+                .IsRequired()
+                .HasColumnType("binary(32)");
+
+            builder.HasIndex(a => a.PhoneNumberHash)
+                .IsUnique();
         }
     }
 }

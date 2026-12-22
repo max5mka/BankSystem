@@ -1,25 +1,28 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Domain.Abstractions;
-using Domain.Entities.Accounts;
 using Domain.Entities.Cards;
 using Domain.Entities.Common;
 using Domain.Entities.RefreshTokens;
+using Persistence.Entities.Accounts;
 
 namespace Persistence
 {
     internal sealed class DataContext(DbContextOptions<DataContext> options) : DbContext(options), IUnitOfWork
     {
-        public DbSet<Account> Accounts { get; init; }
+        public DbSet<AccountEntity> Accounts { get; init; }
         public DbSet<Card> Cards { get; init; }
         public DbSet<RefreshToken> RefreshTokens { get; init; }
 
         public override Task<int> SaveChangesAsync(CancellationToken ct = default)
         {
-            foreach (var entry in ChangeTracker.Entries<BaseEntity>())
+            var now = DateTimeOffset.UtcNow;
+
+            foreach (var entry in ChangeTracker.Entries<IHasUpdatedAt>())
             {
                 if (entry.State == EntityState.Modified)
-                    entry.Entity.UpdatedAt = DateTimeOffset.UtcNow;
+                    entry.Entity.UpdatedAt = now;
             }
+
             return base.SaveChangesAsync(ct);
         }
 

@@ -1,14 +1,25 @@
 ﻿using Domain.Entities.Common;
-using Domain.Entities.Cards;
 using Domain.ValueObjects;
 
 namespace Domain.Entities.Accounts
 {
     public class Account : BaseEntity
     {
-        public Account() { }
-
         public Account(PhoneNumber phoneNumber, string hashedPassword)
+        {
+            PhoneNumber = phoneNumber
+                ?? throw new ArgumentNullException(nameof(phoneNumber));
+
+            HashedPassword = hashedPassword;
+        }
+
+        private Account(
+            Guid id,
+            PhoneNumber phoneNumber,
+            string hashedPassword,
+            DateTimeOffset createdAt,
+            DateTimeOffset? updatedAt
+        ) : base(id, createdAt, updatedAt)
         {
             PhoneNumber = phoneNumber
                 ?? throw new ArgumentNullException(nameof(phoneNumber));
@@ -20,8 +31,20 @@ namespace Domain.Entities.Accounts
 
         public string HashedPassword { get; private set; } = null!;
 
-        /*** Relations ***/
-        private HashSet<Card> _cards = new HashSet<Card>();
-        public IReadOnlyCollection<Card> Cards => _cards;
+        public static Account Rehydrate(
+            Guid id,
+            PhoneNumber phoneNumber,
+            string hashedPassword,
+            DateTimeOffset createdAt,
+            DateTimeOffset? updatedAt
+        )
+        {
+            return new Account(
+                id,
+                phoneNumber,
+                hashedPassword,
+                createdAt,
+                updatedAt);
+        }
     }
 }

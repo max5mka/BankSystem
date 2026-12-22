@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\Core\Application\Application.csproj" />
+    <ProjectReference Include="..\..\Abstractions\Abstractions\Abstractions.csproj" />
   </ItemGroup>
 
 </Project>

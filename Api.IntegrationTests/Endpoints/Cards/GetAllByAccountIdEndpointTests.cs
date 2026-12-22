@@ -13,8 +13,8 @@ namespace Api.IntegrationTests.Endpoints.Cards
         {
             // Arrange
             var account = AccountsData.GetRandomAccount();
-            await Factory.SeedEntity(account);
-            var authClient = await GetAuthorizedClientAsync(account);
+            await Factory.SeedAccountAsync(account);
+            var authClient = await GetAuthorizedClientAsync(account.Id);
 
             var testCard1 = CardsData.TestCards[0];
             var testCard2 = CardsData.TestCards[1];

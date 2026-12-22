@@ -1,7 +1,9 @@
-﻿using Application.Abstractions;
+﻿using Abstractions;
+using Application.Abstractions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
+using Security.Options;
 
 namespace Security
 {
@@ -9,13 +11,30 @@ namespace Security
     {
         public static IServiceCollection AddSecurityServices(this IServiceCollection services, IConfiguration config)
         {
-            var configSection = config.GetSection(JwtSettings.SectionName);
-            services.Configure<JwtSettings>(configSection);
-            services.AddScoped<IJwtSettings>(sp =>
-                sp.GetRequiredService<IOptions<JwtSettings>>().Value);
+            /*** PhoneNumber ***/
+            services.AddSingleton<
+                IValidateOptions<PhoneNumberProtectionOptions>,
+                PhoneNumberProtectionOptionsValidator>();
 
-            services.AddScoped<IJwtService, JwtService>();
-            services.AddScoped<IPasswordHasher, PasswordHasher>();
+            services.AddOptions<PhoneNumberProtectionOptions>()
+                .Bind(config.GetSection(PhoneNumberProtectionOptions.SectionName))
+                .ValidateOnStart();
+
+            services.AddSingleton<IPhoneNumberHasher, PhoneNumberHasher>();
+            services.AddSingleton<IPhoneNumberEncryptionService, PhoneNumberEncryptionService>();
+
+            /*** Jwt ***/
+            services.AddSingleton<IValidateOptions<JwtOptions>, JwtOptionsValidator>();
+
+            services.AddOptions<JwtOptions>()
+                .Bind(config.GetSection(JwtOptions.SectionName))
+                .ValidateOnStart();
+
+            services.AddScoped<IJwtOptions>(sp =>
+                sp.GetRequiredService<IOptions<JwtOptions>>().Value);
+
+            services.AddSingleton<IJwtService, JwtService>();
+            services.AddSingleton<IPasswordHasher, PasswordHasher>();
 
             return services;
         }

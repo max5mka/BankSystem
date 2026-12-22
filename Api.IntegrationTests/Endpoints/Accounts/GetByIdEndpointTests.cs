@@ -14,8 +14,8 @@ namespace Api.IntegrationTests.Endpoints.Accounts
         public async Task GetById_ReturnsOkResultAndResponse(Account account)
         {
             // Arrange
-            await Factory.SeedEntity(account);
-            var authClient = await GetAuthorizedClientAsync(account);
+            await Factory.SeedAccountAsync(account);
+            var authClient = await GetAuthorizedClientAsync(account.Id);
 
             // Act
             var response = await authClient.GetAsync($"/api/accounts/{account.Id}");
@@ -37,8 +37,8 @@ namespace Api.IntegrationTests.Endpoints.Accounts
         {
             // Arrange
             var account = AccountsData.GetRandomAccount();
-            await Factory.SeedEntity(account);
-            var authClient = await GetAuthorizedClientAsync(account);
+            await Factory.SeedAccountAsync(account);
+            var authClient = await GetAuthorizedClientAsync(account.Id);
 
             var expectedMessage = new AccountNotFoundException(invalidAccountId).Message;
 

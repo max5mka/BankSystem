@@ -22,11 +22,11 @@ namespace Api.IntegrationTests
             return Task.CompletedTask;
         }
 
-        protected async Task<HttpClient> GetAuthorizedClientAsync(Account account)
+        protected async Task<HttpClient> GetAuthorizedClientAsync(Guid accountId)
         {
             using var scope = Factory.Services.CreateScope();
             var tokenGenerator = scope.ServiceProvider.GetRequiredService<IJwtService>();
-            var token = tokenGenerator.GenerateAccessToken(account);
+            var token = tokenGenerator.GenerateAccessToken(accountId);
 
             var client = Factory.CreateClient();
             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);

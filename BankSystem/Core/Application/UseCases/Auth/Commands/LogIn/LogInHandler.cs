@@ -12,7 +12,7 @@ namespace Application.UseCases.Auth.Commands.LogIn
     public class LogInHandler(
         IUnitOfWork unitOfWork,
         IJwtService jwtService,
-        IJwtSettings jwtSettings,
+        IJwtOptions jwtSettings,
         IPasswordHasher passwordHasher,
         IAccountRepository accountRepository,
         IRefreshTokenRepository refreshTokenRepository,
@@ -29,7 +29,7 @@ namespace Application.UseCases.Auth.Commands.LogIn
             if (account is null || !result)
                 throw new InvalidCredentialsException();
 
-            var accessToken = jwtService.GenerateAccessToken(account);
+            var accessToken = jwtService.GenerateAccessToken(account.Id);
 
             var refreshToken = new RefreshToken(
                 token: jwtService.GenerateRefreshToken(),

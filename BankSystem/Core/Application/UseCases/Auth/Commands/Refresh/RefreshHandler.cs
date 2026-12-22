@@ -9,7 +9,7 @@ namespace Application.UseCases.Auth.Commands.Refresh
     public class RefreshHandler(
         IUnitOfWork unitOfWork,
         IJwtService jwtService,
-        IJwtSettings jwtSettings,
+        IJwtOptions jwtSettings,
         IRefreshTokenRepository refreshTokenRepository
     ) : IRequestHandler<RefreshCommand, AuthResponse>
     {
@@ -20,7 +20,7 @@ namespace Application.UseCases.Auth.Commands.Refresh
             if (refreshToken is null || refreshToken.ExpiresOnUtc < DateTimeOffset.UtcNow)
                 throw new InvalidRefreshTokenException();
 
-            string accessToken = jwtService.GenerateAccessToken(refreshToken.Account);
+            string accessToken = jwtService.GenerateAccessToken(refreshToken.AccountId);
 
             refreshToken.UpdateToken(
                 jwtService.GenerateRefreshToken(),

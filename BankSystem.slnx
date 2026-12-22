@@ -4,6 +4,7 @@
     <Project Path="BankSystem/Core/Domain/Domain.csproj" Id="59782cb3-8335-4b85-bc2f-014258c574bd" />
   </Folder>
   <Folder Name="/Infrastructure/">
+    <Project Path="BankSystem/Infrastructure/Abstractions/Abstractions/Abstractions.csproj" Id="ec657333-02c9-4b5d-a025-a88f50eb0750" />
     <Project Path="BankSystem/Infrastructure/CacheService/CacheService.csproj" Id="bb0dcd5e-6df7-4f3c-a70a-eebc8292cfa1" />
     <Project Path="BankSystem/Infrastructure/JobService/JobService.csproj" Id="cf6dd999-0695-41bd-ae48-220d137be627" />
     <Project Path="BankSystem/Infrastructure/Persistence/Persistence.csproj" Id="893847ab-19eb-477c-91ab-07f089ebd6ca" />
@@ -20,6 +21,9 @@
   <Folder Name="/Tests/" />
   <Folder Name="/Tests/Core/">
     <Project Path="Domain.UnitTests/Domain.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/Tests/Infrastructure/">
+    <Project Path="Security.UnitTests/Security.UnitTests.csproj" Id="b9af3231-a169-4e29-b960-a08ef6fd3fac" />
   </Folder>
   <Folder Name="/Tests/Presentation/">
     <Project Path="Api.IntegrationTests/Api.IntegrationTests.csproj" Id="3ef69e10-42cb-4dad-ac18-950deec34ba6" />

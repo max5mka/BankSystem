@@ -3,7 +3,7 @@ using Api.Mappers;
 using Contracts.Auth;
 using MediatR;
 using Microsoft.Extensions.Options;
-using Security;
+using Security.Options;
 
 namespace Api.Endpoints.Auth
 {
@@ -15,7 +15,7 @@ namespace Api.Endpoints.Auth
                 LogInRequest request, 
                 ISender sender, 
                 HttpContext context,
-                IOptions<JwtSettings> jwtSettings,
+                IOptions<JwtOptions> jwtSettings,
                 CancellationToken ct) =>
             {
                 var authResponse = await sender.Send(request.ToCommand(), ct);

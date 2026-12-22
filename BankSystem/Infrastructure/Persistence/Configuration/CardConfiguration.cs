@@ -2,6 +2,7 @@
 using Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Persistence.Entities.Accounts;
 
 namespace Persistence.Configuration
 {
@@ -21,6 +22,11 @@ namespace Persistence.Configuration
                 .IsRequired()
                 .HasConversion<string>()
                 .HasDefaultValue(CardStatus.Active);
+
+            builder.HasOne<AccountEntity>()
+                .WithMany()
+                .HasForeignKey(c => c.AccountId)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

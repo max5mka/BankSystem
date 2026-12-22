@@ -1,6 +1,6 @@
 ﻿namespace Application.Abstractions
 {
-    public interface IJwtSettings
+    public interface IJwtOptions
     {
         TimeSpan RefreshTokenLifetime { get; }
     }
