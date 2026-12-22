@@ -1,6 +1,7 @@
 ﻿using Domain.Entities.RefreshTokens;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Persistence.Entities.Accounts;
 
 namespace Persistence.Configuration
 {
@@ -20,7 +21,7 @@ namespace Persistence.Configuration
             builder.Property(rt => rt.AccountId)
                 .IsRequired();
             
-            builder.HasOne(rt => rt.Account)
+            builder.HasOne<AccountEntity>()
                 .WithMany()
                 .HasForeignKey(rt => rt.AccountId)
                 .OnDelete(DeleteBehavior.Cascade);

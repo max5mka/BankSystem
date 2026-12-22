@@ -2,10 +2,10 @@ using Api;
 using Api.Extensions;
 using Application;
 using Persistence;
-using Persistence.Configuration;
 using Security;
 using Scalar.AspNetCore;
 using Microsoft.AspNetCore.CookiePolicy;
+using Persistence.Configuration;
 
 var builder = WebApplication.CreateBuilder(args);
 

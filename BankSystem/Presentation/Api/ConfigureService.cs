@@ -2,7 +2,7 @@
 using Contracts.Auth;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
-using Security;
+using Security.Options;
 using System.Text;
 
 namespace Api
@@ -22,7 +22,7 @@ namespace Api
 
         private static void AddApiAuthentication(IServiceCollection services, IConfiguration config)
         {
-            var configSection = config.GetSection(JwtSettings.SectionName).Get<JwtSettings>();
+            var configSection = config.GetSection(JwtOptions.SectionName).Get<JwtOptions>();
 
             services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, options =>

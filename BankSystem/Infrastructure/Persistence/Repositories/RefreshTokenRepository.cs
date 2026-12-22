@@ -18,8 +18,6 @@ namespace Persistence.Repositories
         {
             return await context
                 .RefreshTokens
-                .AsNoTracking()
-                .Include(rt => rt.Account)
                 .FirstOrDefaultAsync(x => x.Token == token, ct);
         }
 

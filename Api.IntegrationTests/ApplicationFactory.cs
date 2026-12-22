@@ -1,11 +1,14 @@
-﻿using Microsoft.AspNetCore.Hosting;
+﻿using Domain.Entities.Accounts;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Persistence;
+using Persistence.Mappers;
 using Respawn;
+using System.Security.Cryptography;
 using Testcontainers.MsSql;
 using Testcontainers.Redis;
 
@@ -58,7 +61,18 @@ namespace Api.IntegrationTests
 
             builder.ConfigureAppConfiguration((_, cfg) =>
                 cfg.AddInMemoryCollection([
-                    new KeyValuePair<string, string?>("ConnectionStrings:MSSQL", _dbContainer.GetConnectionString()),
+                    new KeyValuePair<string, string?>(
+                        "ConnectionStrings:MSSQL",
+                        _dbContainer.GetConnectionString()),
+
+                    new KeyValuePair<string, string?>(
+                        "PhoneNumberProtection:EncryptionKey",
+                        GenerateKey()),
+
+                    new KeyValuePair<string, string?>(
+                        "PhoneNumberProtection:HashingKey",
+                        GenerateKey())
+
                     // TODO redis connection string
                     ])
             );
@@ -86,6 +100,27 @@ namespace Api.IntegrationTests
             await db.SaveChangesAsync();
 
             return entities;
+        }
+
+        public async Task SeedAccountAsync(Account account)
+        {
+            using var scope = Services.CreateScope();
+
+            var db = scope.ServiceProvider
+                .GetRequiredService<DataContext>();
+
+            var mapper = scope.ServiceProvider
+                .GetRequiredService<AccountMapper>();
+
+            var entity = mapper.ToEntity(account);
+
+            await db.Accounts.AddAsync(entity);
+            await db.SaveChangesAsync();
+        }
+
+        private static string GenerateKey()
+        {
+            return Convert.ToBase64String(RandomNumberGenerator.GetBytes(32));
         }
     }
 }

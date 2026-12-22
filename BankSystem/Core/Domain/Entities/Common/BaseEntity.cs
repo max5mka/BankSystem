@@ -1,11 +1,32 @@
 ﻿namespace Domain.Entities.Common
 {
-    public class BaseEntity
+    public abstract class BaseEntity : IHasUpdatedAt
     {
-        public Guid Id { get; private init; } = Guid.CreateVersion7();
+        protected BaseEntity()
+        {
+            Id = Guid.CreateVersion7();
+            CreatedAt = DateTimeOffset.UtcNow;
+        }
 
-        public DateTimeOffset CreatedAt { get; private init; } = DateTimeOffset.UtcNow;
+        protected BaseEntity(Guid id, DateTimeOffset createdAt, DateTimeOffset? updatedAt)
+        {
+            if (id == Guid.Empty)
+                throw new ArgumentException("Id cannot be empty.");
 
-        public DateTimeOffset UpdatedAt { get; set; }
+            if (updatedAt.HasValue && updatedAt.Value < createdAt)
+                throw new ArgumentException(
+                    "UpdatedAt cannot be earlier than CreatedAt.",
+                    nameof(updatedAt));
+
+            Id = id;
+            CreatedAt = createdAt;
+            UpdatedAt = updatedAt;
+        }
+
+        public Guid Id { get; private init; }
+
+        public DateTimeOffset CreatedAt { get; private init; }
+
+        public DateTimeOffset? UpdatedAt { get; set; }
     }
 }

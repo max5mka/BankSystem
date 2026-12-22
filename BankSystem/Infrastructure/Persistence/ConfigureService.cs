@@ -3,6 +3,7 @@ using Domain.Abstractions.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Persistence.Mappers;
 using Persistence.Repositories;
 
 namespace Persistence
@@ -23,6 +24,7 @@ namespace Persistence
             services.AddScoped<ICardRepository, CardRepository>();
             services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
 
+            services.AddSingleton<AccountMapper>();
             return services;
         }
     }

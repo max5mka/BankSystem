@@ -1,8 +1,8 @@
 ﻿using Application.Abstractions;
 
-namespace Security
+namespace Security.Options
 {
-    public class JwtSettings : IJwtSettings
+    public class JwtOptions : IJwtOptions
     {
         public const string SectionName = "Jwt";
         public required string SecretKey { get; set; }

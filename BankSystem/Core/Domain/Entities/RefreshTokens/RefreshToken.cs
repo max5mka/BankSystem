@@ -1,5 +1,4 @@
-﻿using Domain.Entities.Accounts;
-using Domain.Entities.Common;
+﻿using Domain.Entities.Common;
 
 namespace Domain.Entities.RefreshTokens
 {
@@ -20,7 +19,6 @@ namespace Domain.Entities.RefreshTokens
 
         /*** Relations ***/
         public Guid AccountId { get; private set; }
-        public Account Account { get; private set; } = null!;
 
         public void UpdateToken(string newToken, DateTimeOffset newExpiresOnUtc)
         {

@@ -2,6 +2,7 @@
 using Domain.Entities.Accounts;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using Security.Options;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
@@ -9,13 +10,13 @@ using System.Text;
 
 namespace Security
 {
-    internal class JwtService(IOptions<JwtSettings> authSettings) : IJwtService
+    internal class JwtService(IOptions<JwtOptions> authSettings) : IJwtService
     {
-        public string GenerateAccessToken(Account account)
+        public string GenerateAccessToken(Guid accountId)
         {
             var claims = new List<Claim>
             {
-                new Claim(ClaimTypes.NameIdentifier, account.Id.ToString()),
+                new Claim(ClaimTypes.NameIdentifier, accountId.ToString()),
             };
 
             var signingCredentials = new SigningCredentials(
