@@ -3,7 +3,6 @@ using Domain.Abstractions.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Persistence.DataMigrations;
 using Persistence.Mappers;
 using Persistence.Repositories;
 
@@ -26,7 +25,6 @@ namespace Persistence
             services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
 
             services.AddSingleton<AccountMapper>();
-            services.AddScoped<PhoneNumberDataMigration>();
             return services;
         }
     }
