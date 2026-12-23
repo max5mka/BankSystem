@@ -1,11 +1,11 @@
 ﻿using Domain.Entities.Common;
 using Domain.ValueObjects;
 
-namespace Domain.Entities.Accounts
+namespace Domain.Entities.Users
 {
-    public class Account : BaseEntity
+    public class User : BaseEntity
     {
-        public Account(PhoneNumber phoneNumber, string hashedPassword)
+        public User(PhoneNumber phoneNumber, string hashedPassword)
         {
             PhoneNumber = phoneNumber
                 ?? throw new ArgumentNullException(nameof(phoneNumber));
@@ -13,7 +13,7 @@ namespace Domain.Entities.Accounts
             HashedPassword = hashedPassword;
         }
 
-        private Account(
+        private User(
             Guid id,
             PhoneNumber phoneNumber,
             string hashedPassword,
@@ -31,7 +31,7 @@ namespace Domain.Entities.Accounts
 
         public string HashedPassword { get; private set; } = null!;
 
-        public static Account Rehydrate(
+        public static User Rehydrate(
             Guid id,
             PhoneNumber phoneNumber,
             string hashedPassword,
@@ -39,7 +39,7 @@ namespace Domain.Entities.Accounts
             DateTimeOffset? updatedAt
         )
         {
-            return new Account(
+            return new User(
                 id,
                 phoneNumber,
                 hashedPassword,

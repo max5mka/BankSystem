@@ -1,4 +1,4 @@
-﻿using Domain.Entities.Accounts;
+﻿using Domain.Entities.Users;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Data.SqlClient;
@@ -102,7 +102,7 @@ namespace Api.IntegrationTests
             return entities;
         }
 
-        public async Task SeedAccountAsync(Account account)
+        public async Task SeedUserAsync(User user)
         {
             using var scope = Services.CreateScope();
 
@@ -110,11 +110,11 @@ namespace Api.IntegrationTests
                 .GetRequiredService<DataContext>();
 
             var mapper = scope.ServiceProvider
-                .GetRequiredService<AccountMapper>();
+                .GetRequiredService<UserMapper>();
 
-            var entity = mapper.ToEntity(account);
+            var entity = mapper.ToEntity(user);
 
-            await db.Accounts.AddAsync(entity);
+            await db.Users.AddAsync(entity);
             await db.SaveChangesAsync();
         }
 

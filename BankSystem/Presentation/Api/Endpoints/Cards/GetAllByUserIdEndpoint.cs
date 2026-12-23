@@ -6,16 +6,16 @@ using MediatR;
 
 namespace Api.Endpoints.Cards
 {
-    internal class GetAllByAccountIdEndpoint : IEndpoint
+    internal class GetAllByUserIdEndpoint : IEndpoint
     {
         public void MapEndpoints(IEndpointRouteBuilder app)
         {
-            app.MapGet("api/accounts/{accountId:guid}/cards", async (
-                Guid accountId, 
+            app.MapGet("api/users/{userId:guid}/cards", async (
+                Guid userId, 
                 ISender sender, 
                 CancellationToken ct) =>
             {
-                var query = new GetAllByAccountIdQuery(accountId);
+                var query = new GetAllByUserIdQuery(userId);
                 var result = await sender.Send(query, ct);
                 return TypedResults.Ok(result);
             })

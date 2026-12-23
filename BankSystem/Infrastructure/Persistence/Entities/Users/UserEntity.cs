@@ -1,8 +1,8 @@
 ﻿using Domain.Entities.Common;
 
-namespace Persistence.Entities.Accounts
+namespace Persistence.Entities.Users
 {
-    internal sealed class AccountEntity : IHasUpdatedAt
+    internal sealed class UserEntity : IHasUpdatedAt
     {
         public required Guid Id { get; set; }
         public required byte[] PhoneNumberCiphertext { get; set; }

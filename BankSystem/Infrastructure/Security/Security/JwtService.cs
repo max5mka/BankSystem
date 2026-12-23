@@ -1,5 +1,5 @@
 ﻿using Application.Abstractions;
-using Domain.Entities.Accounts;
+using Domain.Entities.Users;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Security.Options;
@@ -12,11 +12,11 @@ namespace Security
 {
     internal class JwtService(IOptions<JwtOptions> authSettings) : IJwtService
     {
-        public string GenerateAccessToken(Guid accountId)
+        public string GenerateAccessToken(Guid userId)
         {
             var claims = new List<Claim>
             {
-                new Claim(ClaimTypes.NameIdentifier, accountId.ToString()),
+                new Claim(ClaimTypes.NameIdentifier, userId.ToString()),
             };
 
             var signingCredentials = new SigningCredentials(

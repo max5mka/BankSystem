@@ -6,11 +6,11 @@ namespace Domain.Entities.RefreshTokens
     {
         protected RefreshToken() { }
 
-        public RefreshToken(string token, DateTimeOffset expiresOnUtc, Guid accountId)
+        public RefreshToken(string token, DateTimeOffset expiresOnUtc, Guid userId)
         {
             Token = token;
             ExpiresOnUtc = expiresOnUtc;
-            AccountId = accountId;
+            UserId = userId;
         }
 
         public string Token { get; private set; } = null!;
@@ -18,7 +18,7 @@ namespace Domain.Entities.RefreshTokens
         public DateTimeOffset ExpiresOnUtc { get; private set; }
 
         /*** Relations ***/
-        public Guid AccountId { get; private set; }
+        public Guid UserId { get; private set; }
 
         public void UpdateToken(string newToken, DateTimeOffset newExpiresOnUtc)
         {

@@ -3,13 +3,13 @@ using Domain.Abstractions;
 using Domain.Entities.Cards;
 using Domain.Entities.Common;
 using Domain.Entities.RefreshTokens;
-using Persistence.Entities.Accounts;
+using Persistence.Entities.Users;
 
 namespace Persistence
 {
     internal sealed class DataContext(DbContextOptions<DataContext> options) : DbContext(options), IUnitOfWork
     {
-        public DbSet<AccountEntity> Accounts { get; init; }
+        public DbSet<UserEntity> Users { get; init; }
         public DbSet<Card> Cards { get; init; }
         public DbSet<RefreshToken> RefreshTokens { get; init; }
 

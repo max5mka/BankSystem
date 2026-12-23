@@ -4,8 +4,8 @@ namespace Abstractions
 {
     public interface IPhoneNumberEncryptionService
     {
-        EncryptedPhoneNumber Encrypt(PhoneNumber phoneNumber, Guid accountId, byte[] phoneNumberHash);
+        EncryptedPhoneNumber Encrypt(PhoneNumber phoneNumber, Guid userId, byte[] phoneNumberHash);
 
-        PhoneNumber Decrypt(EncryptedPhoneNumber encryptedPhoneNumber, Guid accountId, byte[] phoneNumberHash);
+        PhoneNumber Decrypt(EncryptedPhoneNumber encryptedPhoneNumber, Guid userId, byte[] phoneNumberHash);
     }
 }

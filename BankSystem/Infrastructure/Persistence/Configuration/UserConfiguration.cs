@@ -1,14 +1,14 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Persistence.Entities.Accounts;
+using Persistence.Entities.Users;
 
 namespace Persistence.Configuration
 {
-    internal class AccountConfiguration : IEntityTypeConfiguration<AccountEntity>
+    internal class UserConfiguration : IEntityTypeConfiguration<UserEntity>
     {
-        public void Configure(EntityTypeBuilder<AccountEntity> builder)
+        public void Configure(EntityTypeBuilder<UserEntity> builder)
         {
-            builder.ToTable("Accounts");
+            builder.ToTable("Users");
 
             builder.HasKey(a => a.Id);
 

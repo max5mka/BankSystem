@@ -1,8 +1,8 @@
 ﻿using Application.Abstractions;
 using Domain.Abstractions;
 using Domain.Abstractions.Repositories;
-using Domain.Entities.Accounts;
-using Domain.Exceptions.Account;
+using Domain.Entities.Users;
+using Domain.Exceptions.User;
 using Domain.ValueObjects;
 using FluentValidation;
 using MediatR;
@@ -10,7 +10,7 @@ using MediatR;
 namespace Application.UseCases.Auth.Commands.Register
 {
     public class RegisterHandler(
-        IAccountRepository accountRepository,
+        IUserRepository userRepository,
         IUnitOfWork unitOfWork,
         IPasswordHasher passwordHasher,
         IValidator<RegisterCommand> validator
@@ -22,16 +22,16 @@ namespace Application.UseCases.Auth.Commands.Register
 
             var phoneNumber = new PhoneNumber(command.PhoneNumber);
 
-            var accountExists = await accountRepository.ExistsAsync(phoneNumber, ct);
+            var userExists = await userRepository.ExistsAsync(phoneNumber, ct);
 
-            if (accountExists)
-                throw new AccountAlreadyExistsException();
+            if (userExists)
+                throw new UserAlreadyExistsException();
 
             var hashedPassword = passwordHasher.Generate(command.Password);
 
-            var account = new Account(phoneNumber, hashedPassword);
+            var user = new User(phoneNumber, hashedPassword);
 
-            await accountRepository.AddAsync(account, ct);
+            await userRepository.AddAsync(user, ct);
             await unitOfWork.SaveChangesAsync(ct);
         }
     }

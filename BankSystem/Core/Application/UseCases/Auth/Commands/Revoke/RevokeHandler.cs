@@ -11,7 +11,7 @@ namespace Application.UseCases.Auth.Commands.Revoke
     {
         public async Task Handle(RevokeCommand request, CancellationToken ct)
         {
-            await refreshTokenRepository.DeleteAllByAccountIdAsync(request.AccountId, ct);
+            await refreshTokenRepository.DeleteAllByUserIdAsync(request.UserId, ct);
             await unitOfWork.SaveChangesAsync(ct);
         }
     }

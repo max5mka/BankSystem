@@ -2,5 +2,5 @@
 
 namespace Application.UseCases.Auth.Commands.Revoke
 {
-    public sealed record RevokeCommand(Guid AccountId) : IRequest;
+    public sealed record RevokeCommand(Guid UserId) : IRequest;
 }

@@ -20,7 +20,7 @@ namespace Application.UseCases.Auth.Commands.Refresh
             if (refreshToken is null || refreshToken.ExpiresOnUtc < DateTimeOffset.UtcNow)
                 throw new InvalidRefreshTokenException();
 
-            string accessToken = jwtService.GenerateAccessToken(refreshToken.AccountId);
+            string accessToken = jwtService.GenerateAccessToken(refreshToken.UserId);
 
             refreshToken.UpdateToken(
                 jwtService.GenerateRefreshToken(),

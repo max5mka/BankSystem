@@ -1,5 +1,5 @@
 ﻿using Application.Abstractions;
-using Domain.Entities.Accounts;
+using Domain.Entities.Users;
 using Microsoft.Extensions.DependencyInjection;
 using System.Net.Http.Headers;
 
@@ -22,11 +22,11 @@ namespace Api.IntegrationTests
             return Task.CompletedTask;
         }
 
-        protected async Task<HttpClient> GetAuthorizedClientAsync(Guid accountId)
+        protected async Task<HttpClient> GetAuthorizedClientAsync(Guid userId)
         {
             using var scope = Factory.Services.CreateScope();
             var tokenGenerator = scope.ServiceProvider.GetRequiredService<IJwtService>();
-            var token = tokenGenerator.GenerateAccessToken(accountId);
+            var token = tokenGenerator.GenerateAccessToken(userId);
 
             var client = Factory.CreateClient();
             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);

@@ -20,11 +20,11 @@ namespace Persistence
             services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<DataContext>());
 
             /*** Repositories ***/
-            services.AddScoped<IAccountRepository, AccountRepository>();
+            services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<ICardRepository, CardRepository>();
             services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
 
-            services.AddSingleton<AccountMapper>();
+            services.AddSingleton<UserMapper>();
             return services;
         }
     }

@@ -1,26 +1,26 @@
 ﻿using Abstractions;
 using Domain.Abstractions.Repositories;
-using Domain.Entities.Accounts;
+using Domain.Entities.Users;
 using Domain.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 using Persistence.Mappers;
 
 namespace Persistence.Repositories
 {
-    internal class AccountRepository(
+    internal class UserRepository(
         DataContext dataContext,
-        AccountMapper mapper,
-        IPhoneNumberHasher hasher) : IAccountRepository
+        UserMapper mapper,
+        IPhoneNumberHasher hasher) : IUserRepository
     {
-        public async Task<Account> AddAsync(Account account, CancellationToken ct)
+        public async Task<User> AddAsync(User user, CancellationToken ct)
         {
-            var entity = mapper.ToEntity(account);
+            var entity = mapper.ToEntity(user);
 
             await dataContext
-                .Accounts
+                .Users
                 .AddAsync(entity, ct);
 
-            return account;
+            return user;
         }
 
         public async Task<bool> ExistsAsync(PhoneNumber phoneNumber, CancellationToken ct)
@@ -28,33 +28,33 @@ namespace Persistence.Repositories
             var phoneNumberHash = hasher.ComputeHash(phoneNumber);
 
             return await dataContext
-                .Accounts
+                .Users
                 .AnyAsync(a => a.PhoneNumberHash == phoneNumberHash, ct);
         }
 
-        public Task<IReadOnlyList<Account>> GetAllAsync(int pageSize, int pageNumber, CancellationToken ct)
+        public Task<IReadOnlyList<User>> GetAllAsync(int pageSize, int pageNumber, CancellationToken ct)
         {
             throw new NotImplementedException();
         }
 
-        public async Task<Account?> GetByIdAsync(Guid accountId, CancellationToken ct)
+        public async Task<User?> GetByIdAsync(Guid userId, CancellationToken ct)
         {
             var entity = await dataContext
-                .Accounts
+                .Users
                 .AsNoTracking()
-                .FirstOrDefaultAsync(a => a.Id == accountId, ct);
+                .FirstOrDefaultAsync(a => a.Id == userId, ct);
 
             return entity == null 
                 ? null
                 : mapper.ToDomain(entity);
         }
 
-        public async Task<Account?> GetByPhoneNumberAsync(PhoneNumber phoneNumber, CancellationToken ct)
+        public async Task<User?> GetByPhoneNumberAsync(PhoneNumber phoneNumber, CancellationToken ct)
         {
             var phoneNumberHash = hasher.ComputeHash(phoneNumber);
 
             var entity = await dataContext
-                .Accounts
+                .Users
                 .AsNoTracking()
                 .FirstOrDefaultAsync(a => a.PhoneNumberHash == phoneNumberHash, ct);
 

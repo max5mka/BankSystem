@@ -1,27 +1,27 @@
 ﻿using Api.Abstractions;
-using Application.UseCases.Accounts;
-using Application.UseCases.Accounts.Queries.GetById;
-using Domain.Entities.Accounts;
+using Application.UseCases.Users;
+using Application.UseCases.Users.Queries.GetById;
+using Domain.Entities.Users;
 using MediatR;
 
-namespace Api.Endpoints.Accounts
+namespace Api.Endpoints.Users
 {
     internal class GetByIdEndpoint : IEndpoint
     {
         public void MapEndpoints(IEndpointRouteBuilder app)
         {
-            app.MapGet("api/accounts/{accountId:guid}", async (
-                Guid accountId,
+            app.MapGet("api/users/{userId:guid}", async (
+                Guid userId,
                 ISender sender,
                 CancellationToken ct) =>
             {
-                var query = new GetByIdQuery(accountId);
+                var query = new GetByIdQuery(userId);
                 var result = await sender.Send(query, ct);
                 return TypedResults.Ok(result);
             })
-            .WithTags(nameof(Account))
+            .WithTags(nameof(User))
             .RequireAuthorization()
-            .Produces<AccountResponse>()
+            .Produces<UserResponse>()
             .Produces(StatusCodes.Status404NotFound);
         }
     }

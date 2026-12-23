@@ -6,7 +6,7 @@ namespace Security.UnitTests
 {
     public class PhoneNumberEncryptionServiceTests
     {
-        private readonly Guid _accountId = Guid.CreateVersion7();
+        private readonly Guid _userId = Guid.CreateVersion7();
         private readonly byte[] _testPhoneNumberHash;
         private readonly PhoneNumber _phoneNumber = new PhoneNumber("+77771234567");
         private readonly PhoneNumberHasher _hasher;
@@ -31,10 +31,10 @@ namespace Security.UnitTests
         public void Decrypt_ReturnsOriginalPhoneNumber_AfterEncryption()
         {
             // Arrange
-            var encryptedPhoneNumber = _service.Encrypt(_phoneNumber, _accountId, _testPhoneNumberHash);
+            var encryptedPhoneNumber = _service.Encrypt(_phoneNumber, _userId, _testPhoneNumberHash);
 
             // Act
-            var decryptedPhoneNumber = _service.Decrypt(encryptedPhoneNumber, _accountId, _testPhoneNumberHash);
+            var decryptedPhoneNumber = _service.Decrypt(encryptedPhoneNumber, _userId, _testPhoneNumberHash);
 
             // Assert
             Assert.Equal(_phoneNumber, decryptedPhoneNumber);
@@ -44,8 +44,8 @@ namespace Security.UnitTests
         public void Encrypt_ReturnsDifferentCiphertexts_ForSamePhoneNumber()
         {
             // Act
-            var firstCiphertext = _service.Encrypt(_phoneNumber, _accountId, _testPhoneNumberHash).Ciphertext;
-            var secondCiphertext = _service.Encrypt(_phoneNumber, _accountId, _testPhoneNumberHash).Ciphertext;
+            var firstCiphertext = _service.Encrypt(_phoneNumber, _userId, _testPhoneNumberHash).Ciphertext;
+            var secondCiphertext = _service.Encrypt(_phoneNumber, _userId, _testPhoneNumberHash).Ciphertext;
 
             // Assert
             Assert.NotEqual(firstCiphertext, secondCiphertext);
@@ -55,8 +55,8 @@ namespace Security.UnitTests
         public void Encrypt_ReturnsDifferentNonces_ForSamePhoneNumber()
         {
             // Act
-            var firstNonce = _service.Encrypt(_phoneNumber, _accountId, _testPhoneNumberHash).Nonce;
-            var secondNonce = _service.Encrypt(_phoneNumber, _accountId, _testPhoneNumberHash).Nonce;
+            var firstNonce = _service.Encrypt(_phoneNumber, _userId, _testPhoneNumberHash).Nonce;
+            var secondNonce = _service.Encrypt(_phoneNumber, _userId, _testPhoneNumberHash).Nonce;
 
             // Assert
             Assert.NotEqual(firstNonce, secondNonce);
@@ -65,36 +65,36 @@ namespace Security.UnitTests
         [Fact]
         public void Decrypt_ThrowsException_WhenNonceIsModified()
         {
-            var encrypted = _service.Encrypt(_phoneNumber, _accountId, _testPhoneNumberHash);
+            var encrypted = _service.Encrypt(_phoneNumber, _userId, _testPhoneNumberHash);
             encrypted.Nonce[0] ^= 1;
 
             // Act & Assert
             Assert.Throws<AuthenticationTagMismatchException>(() => 
-                _service.Decrypt(encrypted, _accountId, _testPhoneNumberHash));
+                _service.Decrypt(encrypted, _userId, _testPhoneNumberHash));
         }
 
         [Fact]
         public void Decrypt_ThrowsException_WhenCiphertextIsModified()
         {
             // Arrange
-            var encrypted = _service.Encrypt(_phoneNumber, _accountId, _testPhoneNumberHash);
+            var encrypted = _service.Encrypt(_phoneNumber, _userId, _testPhoneNumberHash);
             encrypted.Ciphertext[0] ^= 1;
 
             // Act & Assert
             Assert.Throws<AuthenticationTagMismatchException>(() => 
-                _service.Decrypt(encrypted, _accountId, _testPhoneNumberHash));
+                _service.Decrypt(encrypted, _userId, _testPhoneNumberHash));
         }
 
         [Fact]
         public void Decrypt_ThrowsException_WhenTagIsModified()
         {
             // Arrange
-            var encrypted = _service.Encrypt(_phoneNumber, _accountId, _testPhoneNumberHash);
+            var encrypted = _service.Encrypt(_phoneNumber, _userId, _testPhoneNumberHash);
             encrypted.Tag[0] ^= 1;
 
             // Act & Assert
             Assert.Throws<AuthenticationTagMismatchException>(() => 
-                _service.Decrypt(encrypted, _accountId, _testPhoneNumberHash));
+                _service.Decrypt(encrypted, _userId, _testPhoneNumberHash));
         }
 
         [Fact]
@@ -106,24 +106,24 @@ namespace Security.UnitTests
             var firstService = CreateService(GenerateKey(), hashingKey);
             var secondService = CreateService(GenerateKey(), hashingKey);
 
-            var encrypted = firstService.Encrypt(_phoneNumber, _accountId, _testPhoneNumberHash);
+            var encrypted = firstService.Encrypt(_phoneNumber, _userId, _testPhoneNumberHash);
 
             // Act & Assert
             Assert.Throws<AuthenticationTagMismatchException>(() => 
-                secondService.Decrypt(encrypted, _accountId, _testPhoneNumberHash));
+                secondService.Decrypt(encrypted, _userId, _testPhoneNumberHash));
         }
 
         [Fact]
-        public void Decrypt_ThrowsException_WhenAccountIdIsDifferent()
+        public void Decrypt_ThrowsException_WhenUserIdIsDifferent()
         {
             // Arrange
-            var anotherAccountId = Guid.CreateVersion7();
+            var anotherUserId = Guid.CreateVersion7();
 
-            var encrypted = _service.Encrypt(_phoneNumber, _accountId, _testPhoneNumberHash);
+            var encrypted = _service.Encrypt(_phoneNumber, _userId, _testPhoneNumberHash);
 
             // Act & Assert
             Assert.Throws<AuthenticationTagMismatchException>(() => 
-                _service.Decrypt(encrypted, anotherAccountId, _testPhoneNumberHash));
+                _service.Decrypt(encrypted, anotherUserId, _testPhoneNumberHash));
         }
 
         [Fact]
@@ -133,11 +133,11 @@ namespace Security.UnitTests
             var anotherPhone = new PhoneNumber("+77771234568");
             var anotherNumberHash = _hasher.ComputeHash(anotherPhone);
 
-            var encrypted = _service.Encrypt(_phoneNumber, _accountId, _testPhoneNumberHash);
+            var encrypted = _service.Encrypt(_phoneNumber, _userId, _testPhoneNumberHash);
 
             // Act & Assert
             Assert.Throws<AuthenticationTagMismatchException>(() =>
-                _service.Decrypt(encrypted, _accountId, anotherNumberHash));
+                _service.Decrypt(encrypted, _userId, anotherNumberHash));
         }
 
         private static PhoneNumberEncryptionService CreateService(string encryptionKey, string hashingKey)

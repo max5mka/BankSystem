@@ -12,7 +12,7 @@ namespace Domain.Entities.Cards
         {
             Token = token;
             Last4 = last4;
-            AccountId = ownerId;
+            UserId = ownerId;
         }
 
         public string Token { get; private set; } = null!;
@@ -24,7 +24,7 @@ namespace Domain.Entities.Cards
         public DateTimeOffset? BlockedAt { get; private set; }
 
         /*** Relations ***/
-        public Guid AccountId { get; private set; }
+        public Guid UserId { get; private set; }
 
         public void Block()
         {
