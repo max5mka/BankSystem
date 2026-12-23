@@ -1,9 +1,7 @@
-﻿using Abstractions;
-using Api.IntegrationTests.TestData;
+﻿using Api.IntegrationTests.TestData;
 using Application.UseCases.Users;
 using Domain.Entities.Users;
-using Domain.Exceptions.User;
-using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Persistence;
@@ -27,32 +25,63 @@ namespace Api.IntegrationTests.Endpoints.Users
             var response = await authClient.GetAsync($"/api/users/{user.Id}");
 
             // Assert
-            Assert.NotNull(response);
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
 
             var result = await response.Content.ReadFromJsonAsync<UserResponse>();
-            Assert.NotNull(result);
 
+            Assert.NotNull(result);
             Assert.Equal(user.Id, result.UserId);
             Assert.Equal(user.PhoneNumber.Value, result.PhoneNumber);
         }
 
-        [Theory]
-        [ClassData(typeof(InvalidIds))]
-        public async Task GetById_ReturnsNotFoundResult_WhenUserDoesNotExist(Guid invalidUserId)
+        [Fact]
+        public async Task GetById_ReturnsUnauthorized_WhenNotAuthenticated()
+        {
+            // Arrange
+            var userId = Guid.CreateVersion7();
+
+            // Act
+            using var response = await Client.GetAsync($"/api/users/{userId}");
+
+            // Assert
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task GetById_ReturnsForbidden_WhenRequestingAnotherUser()
         {
             // Arrange
             var user = UsersData.GetRandomUser();
             await Factory.SeedUserAsync(user);
-            var authClient = await GetAuthorizedClientAsync(user.Id);
 
-            var expectedMessage = new UserNotFoundException(invalidUserId).Message;
+            var authClient = await GetAuthorizedClientAsync(Guid.CreateVersion7());
+
+            var expectedMessage = "Access denied";
 
             // Act
-            var response = await authClient.GetAsync($"/api/users/{invalidUserId}");
+            var response = await authClient.GetAsync($"/api/users/{user.Id}");
 
             // Assert
-            Assert.NotNull(response);
+            Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+
+            var result = await response.Content.ReadAsStringAsync();
+            Assert.Contains(expectedMessage, result);
+        }
+
+        [Fact]
+        public async Task GetById_ReturnsNotFound_WhenUserDoesNotExist()
+        {
+            // Arrange
+            var userId = Guid.CreateVersion7();
+
+            using var authClient = await GetAuthorizedClientAsync(userId);
+
+            var expectedMessage = $"User with id: {userId} not found.";
+
+            // Act
+            var response = await authClient.GetAsync($"/api/users/{userId}");
+
+            // Assert
             Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
 
             var result = await response.Content.ReadAsStringAsync();

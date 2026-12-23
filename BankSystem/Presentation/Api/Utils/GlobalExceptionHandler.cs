@@ -1,6 +1,8 @@
 ﻿using Domain.Exceptions.Common;
 using Microsoft.AspNetCore.Diagnostics;
 using FluentValidation;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Application.Exceptions;
 
 namespace Api.Utils
 {
@@ -15,6 +17,7 @@ namespace Api.Utils
                     errors = ve.Errors.Select(e => new { field = e.PropertyName, message = e.ErrorMessage })
                 }),
                 UnauthorizedException e => (StatusCodes.Status401Unauthorized, new { error = e.Message }),
+                ForbiddenException e => (StatusCodes.Status403Forbidden, new { error = e.Message }),
                 NotFoundException e => (StatusCodes.Status404NotFound, new { error = e.Message }),
                 ConflictException e => (StatusCodes.Status409Conflict, new { error = e.Message }),
                 BadHttpRequestException _ => (StatusCodes.Status400BadRequest, new { error = "Invalid request format" }),

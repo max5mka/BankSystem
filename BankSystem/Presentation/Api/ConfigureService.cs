@@ -1,4 +1,6 @@
-﻿using Api.Utils;
+﻿using Api.Services;
+using Api.Utils;
+using Application.Abstractions;
 using Contracts.Auth;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
@@ -14,6 +16,9 @@ namespace Api
             services.AddOpenApi();
             services.AddExceptionHandler<GlobalExceptionHandler>();
             services.AddProblemDetails();
+
+            services.AddHttpContextAccessor();
+            services.AddScoped<ICurrentUser, CurrentUser>();
 
             AddApiAuthentication(services, config);
 
