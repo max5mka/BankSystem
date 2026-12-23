@@ -31,13 +31,49 @@ namespace Api.IntegrationTests.Endpoints.Cards
             var response = await authClient.GetAsync($"/api/users/{user.Id}/cards");
 
             // Assert
-            Assert.NotNull(response);
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
 
             var result = await response.Content.ReadFromJsonAsync<IReadOnlyList<CardResponse>>();
 
             Assert.NotNull(result);
             Assert.Equal(cards.Count, result.Count);
+        }
+
+        [Fact]
+        public async Task GetAllByUserId_ReturnsUnauthorized_WhenNotAuthenticated()
+        {
+            // Arrange
+            var userId = Guid.CreateVersion7();
+
+            // Act
+            using var response = await Client.GetAsync($"/api/users/{userId}/cards");
+
+            // Assert
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task GetAllByUserId_ReturnsForbidden_WhenRequestingAnotherUsersCards()
+        {
+            // Arrange
+            var user = UsersData.GetRandomUser();
+            await Factory.SeedUserAsync(user);
+
+            var card = CardsData.CreateCard(CardsData.TestCards[0], user.Id);
+            await Factory.SeedEntity(card);
+
+            var authClient = await GetAuthorizedClientAsync(Guid.CreateVersion7());
+
+            var expectedMessage = "Access denied"; 
+
+            // Act
+            var response = await authClient.GetAsync($"/api/users/{user.Id}/cards");
+
+            // Assert
+            Assert.Equal(HttpStatusCode.Forbidden, response.StatusCode);
+
+            var result = await response.Content.ReadAsStringAsync();
+            Assert.Contains(expectedMessage, result);
         }
     }
 }
