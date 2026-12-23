@@ -14,7 +14,7 @@ namespace Application.UseCases.Auth.Commands.LogIn
         IJwtService jwtService,
         IJwtOptions jwtSettings,
         IPasswordHasher passwordHasher,
-        IAccountRepository accountRepository,
+        IUserRepository userRepository,
         IRefreshTokenRepository refreshTokenRepository,
         IValidator<LogInCommand> validator
     ) : IRequestHandler<LogInCommand, AuthResponse>
@@ -24,17 +24,17 @@ namespace Application.UseCases.Auth.Commands.LogIn
             await validator.ValidateAndThrowAsync(command, ct);
 
             var phoneNumber = new PhoneNumber(command.PhoneNumber);
-            var account = await accountRepository.GetByPhoneNumberAsync(phoneNumber, ct);
-            var result = passwordHasher.Verify(command.Password, account?.HashedPassword ?? string.Empty);
-            if (account is null || !result)
+            var user = await userRepository.GetByPhoneNumberAsync(phoneNumber, ct);
+            var result = passwordHasher.Verify(command.Password, user?.HashedPassword ?? string.Empty);
+            if (user is null || !result)
                 throw new InvalidCredentialsException();
 
-            var accessToken = jwtService.GenerateAccessToken(account.Id);
+            var accessToken = jwtService.GenerateAccessToken(user.Id);
 
             var refreshToken = new RefreshToken(
                 token: jwtService.GenerateRefreshToken(),
                 expiresOnUtc: DateTimeOffset.UtcNow.Add(jwtSettings.RefreshTokenLifetime),
-                accountId: account.Id);
+                userId: user.Id);
 
             await refreshTokenRepository.AddAsync(refreshToken, ct);
             await unitOfWork.SaveChangesAsync(ct);

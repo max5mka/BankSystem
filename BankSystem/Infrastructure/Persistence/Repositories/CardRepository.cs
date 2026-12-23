@@ -16,12 +16,12 @@ namespace Persistence.Repositories
             throw new NotImplementedException();
         }
 
-        public async Task<IReadOnlyList<Card>> GetAllByAccountIdAsync(Guid accountId, CancellationToken ct)
+        public async Task<IReadOnlyList<Card>> GetAllByUserIdAsync(Guid userId, CancellationToken ct)
         {
             return await dataContext
                 .Cards
                 .AsNoTracking()
-                .Where(card => card.AccountId == accountId)
+                .Where(card => card.UserId == userId)
                 .OrderBy(card => card.CreatedAt)
                 .ToListAsync(ct);
         }

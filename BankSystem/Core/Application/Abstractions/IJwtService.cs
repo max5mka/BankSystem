@@ -2,7 +2,7 @@
 {
     public interface IJwtService
     {
-        string GenerateAccessToken(Guid accountId);
+        string GenerateAccessToken(Guid userId);
 
         string GenerateRefreshToken();
     }

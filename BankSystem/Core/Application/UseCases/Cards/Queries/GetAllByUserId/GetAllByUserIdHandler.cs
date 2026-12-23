@@ -3,15 +3,15 @@ using MediatR;
 
 namespace Application.UseCases.Cards.Queries.GetAll
 {
-    internal class GetAllByAccountIdHandler(
+    internal class GetAllByUserIdHandler(
         ICardRepository cardRepository
-    ) : IRequestHandler<GetAllByAccountIdQuery, IReadOnlyList<CardResponse>>
+    ) : IRequestHandler<GetAllByUserIdQuery, IReadOnlyList<CardResponse>>
     {
-        public async Task<IReadOnlyList<CardResponse>> Handle(GetAllByAccountIdQuery request, CancellationToken ct)
+        public async Task<IReadOnlyList<CardResponse>> Handle(GetAllByUserIdQuery request, CancellationToken ct)
         {
             // TODO check cache
 
-            var result = (await cardRepository.GetAllByAccountIdAsync(request.AccountId, ct))
+            var result = (await cardRepository.GetAllByUserIdAsync(request.UserId, ct))
                 .Select(card => card.ToCardResponse())
                 .ToList();
 

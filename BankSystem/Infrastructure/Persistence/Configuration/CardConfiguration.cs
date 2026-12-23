@@ -2,7 +2,7 @@
 using Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Persistence.Entities.Accounts;
+using Persistence.Entities.Users;
 
 namespace Persistence.Configuration
 {
@@ -23,9 +23,9 @@ namespace Persistence.Configuration
                 .HasConversion<string>()
                 .HasDefaultValue(CardStatus.Active);
 
-            builder.HasOne<AccountEntity>()
+            builder.HasOne<UserEntity>()
                 .WithMany()
-                .HasForeignKey(c => c.AccountId)
+                .HasForeignKey(c => c.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
         }
     }

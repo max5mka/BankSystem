@@ -6,29 +6,29 @@ using System.Net.Http.Json;
 
 namespace Api.IntegrationTests.Endpoints.Cards
 {
-    public class GetAllByAccountIdEndpointTests(ApplicationFactory factory) : IntegrationTestBase(factory)
+    public class GetAllByUserIdEndpointTests(ApplicationFactory factory) : IntegrationTestBase(factory)
     {
         [Fact]
-        public async Task GetAllByAccountId_ReturnsOkResultAndListOfAccountCards()
+        public async Task GetAllByUserId_ReturnsOkResultAndListOfUserCards()
         {
             // Arrange
-            var account = AccountsData.GetRandomAccount();
-            await Factory.SeedAccountAsync(account);
-            var authClient = await GetAuthorizedClientAsync(account.Id);
+            var user = UsersData.GetRandomUser();
+            await Factory.SeedUserAsync(user);
+            var authClient = await GetAuthorizedClientAsync(user.Id);
 
             var testCard1 = CardsData.TestCards[0];
             var testCard2 = CardsData.TestCards[1];
 
             var cards = new List<Card>
             {
-                CardsData.CreateCard(testCard1, account.Id),
-                CardsData.CreateCard(testCard2, account.Id)
+                CardsData.CreateCard(testCard1, user.Id),
+                CardsData.CreateCard(testCard2, user.Id)
             };
 
             await Factory.SeedEntity([.. cards]);
 
             // Act
-            var response = await authClient.GetAsync($"/api/accounts/{account.Id}/cards");
+            var response = await authClient.GetAsync($"/api/users/{user.Id}/cards");
 
             // Assert
             Assert.NotNull(response);

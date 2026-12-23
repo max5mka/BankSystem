@@ -8,6 +8,6 @@ namespace Domain.Abstractions.Repositories
 
         Task<RefreshToken?> GetByTokenAsync(string token, CancellationToken ct);
 
-        Task DeleteAllByAccountIdAsync(Guid accountId, CancellationToken ct);
+        Task DeleteAllByUserIdAsync(Guid userId, CancellationToken ct);
     }
 }

@@ -16,7 +16,7 @@ namespace Security
 
         public EncryptedPhoneNumber Encrypt(
             PhoneNumber phoneNumber,
-            Guid accountId,
+            Guid userId,
             byte[] phoneNumberHash)
         {
             var nonce = RandomNumberGenerator.GetBytes(NonceSize);
@@ -24,7 +24,7 @@ namespace Security
 
             var ciphertext = new byte[plaintext.Length];
             var tag = new byte[TagSize];
-            byte[] associatedData = CreateAssociatedData(accountId, phoneNumberHash);
+            byte[] associatedData = CreateAssociatedData(userId, phoneNumberHash);
 
             using var aes = new AesGcm(_key, TagSize);
             aes.Encrypt(nonce, plaintext, ciphertext, tag, associatedData);
@@ -34,11 +34,11 @@ namespace Security
 
         public PhoneNumber Decrypt(
             EncryptedPhoneNumber encryptedPhoneNumber, 
-            Guid accountId, 
+            Guid userId,
             byte[] phoneNumberHash)
         {
             var plaintext = new byte[encryptedPhoneNumber.Ciphertext.Length];
-            byte[] associatedData = CreateAssociatedData(accountId, phoneNumberHash);
+            byte[] associatedData = CreateAssociatedData(userId, phoneNumberHash);
 
             using var aes = new AesGcm(_key, TagSize);
             aes.Decrypt(
@@ -52,9 +52,9 @@ namespace Security
                 Encoding.UTF8.GetString(plaintext));
         }
 
-        private static byte[] CreateAssociatedData(Guid accountId, byte[] phoneNumberHash)
+        private static byte[] CreateAssociatedData(Guid userId,byte[] phoneNumberHash)
         {
-            return [.. accountId.ToByteArray(), .. phoneNumberHash];
+            return [.. userId.ToByteArray(), .. phoneNumberHash];
         }
     }
 }

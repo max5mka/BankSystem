@@ -1,7 +1,7 @@
 ﻿using Domain.Entities.RefreshTokens;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Persistence.Entities.Accounts;
+using Persistence.Entities.Users;
 
 namespace Persistence.Configuration
 {
@@ -18,12 +18,12 @@ namespace Persistence.Configuration
             builder.Property(rt => rt.ExpiresOnUtc)
                 .IsRequired();
 
-            builder.Property(rt => rt.AccountId)
+            builder.Property(rt => rt.UserId)
                 .IsRequired();
             
-            builder.HasOne<AccountEntity>()
+            builder.HasOne<UserEntity>()
                 .WithMany()
-                .HasForeignKey(rt => rt.AccountId)
+                .HasForeignKey(rt => rt.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
         }
     }

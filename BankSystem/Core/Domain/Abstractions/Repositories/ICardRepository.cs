@@ -10,6 +10,6 @@ namespace Domain.Abstractions.Repositories
 
         Task<Card?> GetByIdAsync(Guid cardId, CancellationToken ct);
 
-        Task<IReadOnlyList<Card>> GetAllByAccountIdAsync(Guid accountId, CancellationToken ct);
+        Task<IReadOnlyList<Card>> GetAllByUserIdAsync(Guid userId, CancellationToken ct);
     }
 }

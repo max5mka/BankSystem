@@ -1,8 +1,8 @@
 ﻿using Abstractions;
 using Api.IntegrationTests.TestData;
-using Application.UseCases.Accounts;
-using Domain.Entities.Accounts;
-using Domain.Exceptions.Account;
+using Application.UseCases.Users;
+using Domain.Entities.Users;
+using Domain.Exceptions.User;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -11,45 +11,45 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 
-namespace Api.IntegrationTests.Endpoints.Accounts
+namespace Api.IntegrationTests.Endpoints.Users
 {
     public class GetByIdEndpointTests(ApplicationFactory factory) : IntegrationTestBase(factory)
     {
         [Theory]
-        [ClassData(typeof(AccountsData))]
-        public async Task GetById_ReturnsOkResultAndResponse(Account account)
+        [ClassData(typeof(UsersData))]
+        public async Task GetById_ReturnsOkResultAndResponse(User user)
         {
             // Arrange
-            await Factory.SeedAccountAsync(account);
-            var authClient = await GetAuthorizedClientAsync(account.Id);
+            await Factory.SeedUserAsync(user);
+            var authClient = await GetAuthorizedClientAsync(user.Id);
 
             // Act
-            var response = await authClient.GetAsync($"/api/accounts/{account.Id}");
+            var response = await authClient.GetAsync($"/api/users/{user.Id}");
 
             // Assert
             Assert.NotNull(response);
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
 
-            var result = await response.Content.ReadFromJsonAsync<AccountResponse>();
+            var result = await response.Content.ReadFromJsonAsync<UserResponse>();
             Assert.NotNull(result);
 
-            Assert.Equal(account.Id, result.AccountId);
-            Assert.Equal(account.PhoneNumber.Value, result.PhoneNumber);
+            Assert.Equal(user.Id, result.UserId);
+            Assert.Equal(user.PhoneNumber.Value, result.PhoneNumber);
         }
 
         [Theory]
         [ClassData(typeof(InvalidIds))]
-        public async Task GetById_ReturnsNotFoundResult_WhenAccountDoesNotExist(Guid invalidAccountId)
+        public async Task GetById_ReturnsNotFoundResult_WhenUserDoesNotExist(Guid invalidUserId)
         {
             // Arrange
-            var account = AccountsData.GetRandomAccount();
-            await Factory.SeedAccountAsync(account);
-            var authClient = await GetAuthorizedClientAsync(account.Id);
+            var user = UsersData.GetRandomUser();
+            await Factory.SeedUserAsync(user);
+            var authClient = await GetAuthorizedClientAsync(user.Id);
 
-            var expectedMessage = new AccountNotFoundException(invalidAccountId).Message;
+            var expectedMessage = new UserNotFoundException(invalidUserId).Message;
 
             // Act
-            var response = await authClient.GetAsync($"/api/accounts/{invalidAccountId}");
+            var response = await authClient.GetAsync($"/api/users/{invalidUserId}");
 
             // Assert
             Assert.NotNull(response);
@@ -63,19 +63,19 @@ namespace Api.IntegrationTests.Endpoints.Accounts
         public async Task GetById_ReturnsInternalServerError_WhenCiphertextIsCorrupted()
         {
             // Arrange
-            var account = AccountsData.GetRandomAccount();
+            var user = UsersData.GetRandomUser();
 
-            await Factory.SeedAccountAsync(account);
+            await Factory.SeedUserAsync(user);
 
-            using var authClient = await GetAuthorizedClientAsync(account.Id);
+            using var authClient = await GetAuthorizedClientAsync(user.Id);
 
             await using var scope = Factory.Services.CreateAsyncScope();
 
             var context = scope.ServiceProvider
                 .GetRequiredService<DataContext>();
 
-            var ciphertext = await context.Accounts
-                .Where(a => a.Id == account.Id)
+            var ciphertext = await context.Users
+                .Where(a => a.Id == user.Id)
                 .Select(a => a.PhoneNumberCiphertext)
                 .SingleAsync();
 
@@ -83,14 +83,14 @@ namespace Api.IntegrationTests.Endpoints.Accounts
 
             ciphertext[0] ^= 1;
 
-            await context.Accounts
-                .Where(a => a.Id == account.Id)
+            await context.Users
+                .Where(a => a.Id == user.Id)
                 .ExecuteUpdateAsync(setters => setters
                     .SetProperty(a => a.PhoneNumberCiphertext, ciphertext));
 
             // Act
             using var response = await authClient.GetAsync(
-                $"/api/accounts/{account.Id}");
+                $"/api/users/{user.Id}");
 
             // Assert
             Assert.Equal(
@@ -104,7 +104,7 @@ namespace Api.IntegrationTests.Endpoints.Accounts
                 .GetString();
 
             Assert.Equal(expectedMessage, error);
-            Assert.DoesNotContain(account.PhoneNumber.Value, body);
+            Assert.DoesNotContain(user.PhoneNumber.Value, body);
         }
     }
 }

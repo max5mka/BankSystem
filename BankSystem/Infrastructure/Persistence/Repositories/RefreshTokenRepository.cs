@@ -21,11 +21,11 @@ namespace Persistence.Repositories
                 .FirstOrDefaultAsync(x => x.Token == token, ct);
         }
 
-        public async Task DeleteAllByAccountIdAsync(Guid accountId, CancellationToken ct)
+        public async Task DeleteAllByUserIdAsync(Guid userId, CancellationToken ct)
         {
             await context
                 .RefreshTokens
-                .Where(rt => rt.AccountId == accountId)
+                .Where(rt => rt.UserId == userId)
                 .ExecuteDeleteAsync(ct);
         }
     }
