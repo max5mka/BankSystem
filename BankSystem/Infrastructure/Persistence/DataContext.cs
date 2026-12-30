@@ -4,6 +4,7 @@ using Domain.Entities.Cards;
 using Domain.Entities.Common;
 using Domain.Entities.RefreshTokens;
 using Persistence.Entities.Users;
+using Domain.Entities.BankAccounts;
 
 namespace Persistence
 {
@@ -12,6 +13,7 @@ namespace Persistence
         public DbSet<UserEntity> Users { get; init; }
         public DbSet<Card> Cards { get; init; }
         public DbSet<RefreshToken> RefreshTokens { get; init; }
+        public DbSet<BankAccount> BankAccounts { get; init; }
 
         public override Task<int> SaveChangesAsync(CancellationToken ct = default)
         {
