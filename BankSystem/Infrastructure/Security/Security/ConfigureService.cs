@@ -36,6 +36,8 @@ namespace Security
             services.AddSingleton<IJwtService, JwtService>();
             services.AddSingleton<IPasswordHasher, PasswordHasher>();
 
+            services.AddSingleton<IBankAccountNumberGenerator, BankAccountNumberGenerator>();
+
             return services;
         }
     }

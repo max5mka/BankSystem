@@ -14,7 +14,7 @@ namespace Persistence.Configuration
 
             builder.Property(ba => ba.Number)
                 .IsRequired()
-                .HasColumnType("varchar(20)")
+                .HasColumnType($"varchar({BankAccountNumber.Length})")
                 .HasConversion(
                     number => number.Value,
                     value => new BankAccountNumber(value)
