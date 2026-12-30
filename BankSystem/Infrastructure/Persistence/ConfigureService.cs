@@ -23,6 +23,7 @@ namespace Persistence
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<ICardRepository, CardRepository>();
             services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
+            services.AddScoped<IBankAccountRepository, BankAccountRepository>();
 
             services.AddSingleton<UserMapper>();
             return services;
